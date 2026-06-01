@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #07070f;
+    color: #f1f5f9;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #07070f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.6);
+  }
+
+  /* Range input - lucidity slider */
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  input[type='range']::-webkit-slider-track {
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(99, 102, 241, 0.2);
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #6366f1;
+    border: 2px solid #07070f;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.8);
+    margin-top: -8px;
+    transition: box-shadow 0.2s;
+  }
+  input[type='range']::-webkit-slider-thumb:hover {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 1);
+  }
+  input[type='range']:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  .glass-input {
+    @apply bg-panel/50 backdrop-blur-sm border border-glass-edge rounded-xl px-4 py-3
+           text-slate-100 placeholder-slate-600
+           focus:outline-none focus:ring-1 focus:ring-neon-indigo/50 focus:border-neon-indigo/50
+           transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-neon-indigo/20 border border-neon-indigo/50 text-neon-indigo
+           font-medium rounded-xl px-6 py-2.5
+           hover:bg-neon-indigo/35 hover:border-neon-indigo hover:shadow-glow-indigo
+           active:scale-[0.98]
+           transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply border border-glass-edge text-slate-400
+           font-medium rounded-xl px-6 py-2.5
+           hover:bg-white/5 hover:text-slate-200 hover:border-slate-600
+           active:scale-[0.98]
+           transition-all duration-200;
+  }
+}
