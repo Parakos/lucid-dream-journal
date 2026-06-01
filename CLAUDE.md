@@ -13,6 +13,19 @@ npx tsc --noEmit  # type-check only, no output files
 
 There are no tests or linters configured. Before shipping any change, run `npx tsc --noEmit` to confirm zero type errors, then `npm run build` to confirm a clean production bundle.
 
+## Git workflow
+
+The remote is `https://github.com/Parakos/lucid-dream-journal` (main branch).
+
+After every meaningful set of changes, commit and push:
+```bash
+git add <changed files>
+git commit -m "short description"
+git push origin main
+```
+
+Do this automatically whenever a feature, fix, or refactor is complete — don't wait to be asked. Always run `npx tsc --noEmit` before committing.
+
 ## Architecture
 
 ### Data model — `src/types/dream.ts`
